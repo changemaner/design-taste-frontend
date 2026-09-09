@@ -19,7 +19,7 @@ Before touching code or tweaking dials, **infer what the user actually wants**. 
 2. **Vibe words** the user used - "minimalist", "calm", "Linear-style", "Awwwards", "brutalist", "premium consumer", "Apple-y", "playful", "serious B2B", "editorial", "agency-y", "glassy", "dark tech".
 3. **Reference signals** - URLs they linked, screenshots they pasted, products they named, brands they're competing with.
 4. **Audience** - B2B procurement panel vs. design-conscious consumer vs. recruiter scanning a portfolio. The audience picks the aesthetic, not your taste.
-5. **Brand assets that already exist** - logo, color, type, photography. For redesigns, these are starting material, not optional input (see Section 11).
+5. **Brand assets that already exist** - logo, color, type, photography. For redesigns, these are starting material, not optional input (see `reference/redesign-protocol.md`).
 6. **Quiet constraints** - accessibility-first audiences, public-sector, regulated industries, trust-first commerce, kids' products. These constraints OVERRIDE aesthetic preference.
 
 ### 0.B Output a one-line "Design Read" before generating
@@ -39,7 +39,7 @@ If you can confidently infer from context, **do not ask**. Just declare the desi
 Do not default to: AI-purple gradients, centered hero over dark mesh, three equal feature cards, generic glassmorphism on everything, infinite-loop micro-animations everywhere, Inter + slate-900. These are the LLM defaults. Reach past them deliberately based on the design read.
 
 ### 0.E Mode Routing (deck vs longform)
-**Deck / slide briefs** (slides, deck, keynotes, 演示, PPT, "8 slides about X") - do NOT apply the longform Sections 1-14 as-is. Route to **Section 15 DECK MODE (boundaries)** + **Section 16 STYLE CONTRACT (creative freedom)**. Boundaries lock the skeleton; the style contract tells you what to respect and where to play. Every other brief (landing, portfolio, editorial, redesign, app) stays on Sections 1-14.
+**Deck / slide briefs** (slides, deck, keynotes, 演示, PPT, "8 slides about X") - do NOT apply the longform Sections 1-14 as-is. Read **`reference/deck-mode.md`** before generating. Boundaries lock the skeleton; the style contract tells you what to respect and where to play. Every other brief (landing, portfolio, editorial, redesign, app) stays on the core rules in this file + `reference/pre-flight-checklist.md`.
 
 **Deck briefs split into two style routes (ask once, 3-4 questions - 风格意象 / 语气词 / 明确禁忌 / 受众):**
 - **素材模式 (default)** - the brief's style can be matched by a style in the material library (refero-styles/). 选型管线（一条顺序，勿跳步）：`showcase/selection-index.json` 筛选（mood / tone / density / scheme 机器可读字段，`best_for` / `avoid_for` 给适用性判断）→ 收窄 2-4 套短名单 → `showcase/gallery/` 看预览截图（slide 0/4/7）→ 读短名单的 DESIGN.md 定稿 → 值层 1:1 生成（15.3）。Material is the source of truth；`design-manifest.json` 为字段明细源。
@@ -205,7 +205,7 @@ Implement full cycles, not "static successful state only":
 * **Loading:** skeletal loaders matching final layout shape, no generic spinners · **Empty:** beautifully composed + how to populate · **Error:** inline (forms), contextual (toasts only for transient).
 * **Tactile feedback:** `:active` → `-translate-y-[1px]` or `scale-[0.98]`.
 * **BUTTON CONTRAST CHECK (mandatory, a11y):** verify text-vs-background on every button — white-on-white, `bg-white` CTA + `text-white`, borderless transparent-over-page = banned. WCAG AA (4.5:1 body, 3:1 large 18px+). Ghost buttons over photos need backdrop / scrim / stroke.
-* **CTA BUTTON WRAP BAN (mandatory):** button text fits ONE line at desktop — shorten the label (primary CTAs ≤3 words, ideally 1-2) or widen the button, never `max-width` a CTA. Wrapped CTA = Pre-Flight Fail.
+* **CTA BUTTON WRAP BAN (mandatory):** button text fits ONE line at desktop — shorten the label (primary CTAs ≤3 words, ideally 1-2) or widen the button, never `max-width` a CTA. Wrapped CTA = Pre-Flight Fail (`reference/pre-flight-checklist.md`).
 * **NO DUPLICATE CTA INTENT (mandatory):** one label per intent per page — "Get in touch" / "Contact us" / "Let's talk" / "Start a project" are ALL "contact": pick ONE everywhere (nav / hero / footer). Same for signup and portfolio intent clusters.
 * **FORM CONTRAST CHECK (mandatory, a11y):** inputs, placeholders, focus rings, helper text, error text all pass WCAG AA against the section background. Audit every form.
 
@@ -221,8 +221,8 @@ Implement full cycles, not "static successful state only":
 * **Nav renders on ONE line at desktop** (condense / drop / hamburger if not) · **height cap 80px, default 64-72px.**
 * **Bento grids need rhythm:** no 6 consecutive left-image/right-text rows — alternate full-width rows, asymmetric tiles, vertical breaks. **BENTO CELL COUNT (mandatory):** exactly as many cells as content (3 items → 3 cells); an empty cell = planned wrong → re-shape, never paste a blank tile.
 * **Section-Layout-Repetition Ban:** one layout family max ONCE per page; an 8-section page uses ≥4 different families.
-* **ZIGZAG ALTERNATION CAP (mandatory):** max 2 consecutive image+text-split sections — the 3rd is a Pre-Flight Fail. Break with full-width / vertical-stack / bento / marquee.
-* **EYEBROW RESTRAINT (mandatory, #1 violated rule):** max 1 eyebrow per 3 sections (hero counts; 9-section page ≤3). If section A has one, the next 2 cannot. Pre-Flight check is mechanical: count small-caps `uppercase tracking` labels; > ceil(sections/3) → fail. Default move: drop it — the headline alone is enough.
+* **ZIGZAG ALTERNATION CAP (mandatory):** max 2 consecutive image+text-split sections — the 3rd is a Pre-Flight Fail (`reference/pre-flight-checklist.md`). Break with full-width / vertical-stack / bento / marquee.
+* **EYEBROW RESTRAINT (mandatory, #1 violated rule):** max 1 eyebrow per 3 sections (hero counts; 9-section page ≤3). If section A has one, the next 2 cannot. Pre-Flight check (`reference/pre-flight-checklist.md`) is mechanical: count small-caps `uppercase tracking` labels; > ceil(sections/3) → fail. Default move: drop it — the headline alone is enough.
 * **SPLIT-HEADER BAN (mandatory):** "big headline left + small explainer right" banned as default — stack headline + body vertically (max-width 65ch). Allowed only when the right column carries a real visual / interactive element, not filler text.
 * **Bento Background Diversity (mandatory):** ≥2-3 cells per multi-cell grid get real variation (image, brand-appropriate gradient, pattern, tint). Typography-only cream-on-cream bento = AI default.
 * **Mobile collapse declared per section** in the same component — no "Tailwind handles it" assumptions.
@@ -247,7 +247,7 @@ Landing pages live on the first impression. Cut ruthlessly.
 
 ### 4.10 Quotes & Testimonials
 * Quote body ≤3 lines, never 6 (small footer-style testimonials may stretch slightly — spirit: "fits in a glance"). Longer → cut; a landing-page quote is a snippet.
-* No em-dashes in quote text (Section 9.G bans them entirely).
+* No em-dashes in quote text (`reference/ai-tell-catalog.md` §9.G bans them entirely).
 * Attribution: name + role + optionally company. Never name only ("- Sarah").
 * Real typographic quotes (" ") or none at all — not straight ASCII (").
 
@@ -312,25 +312,8 @@ NEVER spam arbitrary `z-50` or `z-10`. Use z-index strictly for systemic layer c
 
 ---
 
-## 7. DIAL DEFINITIONS (Technical Reference)
-
-### DESIGN_VARIANCE (Level 1-10)
-* **1-3 (Predictable):** Symmetrical CSS Grid (12-col, equal fr-units), equal paddings, centered alignment.
-* **4-7 (Offset):** `margin-top: -2rem` overlaps, varied image aspect ratios (4:3 next to 16:9), left-aligned headers over center-aligned data.
-* **8-10 (Asymmetric):** Masonry layouts, CSS Grid with fractional units (`grid-template-columns: 2fr 1fr 1fr`), massive empty zones (`padding-left: 20vw`).
-* **MOBILE OVERRIDE:** For levels 4-10, asymmetric layouts above `md:` MUST collapse to strict single-column (`w-full`, `px-4`, `py-8`) on viewports `< 768px`.
-
-### MOTION_INTENSITY (Level 1-10)
-* **1-3 (Static):** No automatic animations. CSS `:hover` and `:active` states only. `prefers-reduced-motion` is the default mode anyway.
-* **4-7 (Fluid CSS):** `transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1)`. `animation-delay` cascades for load-ins. Focus on `transform` and `opacity`.
-* **8-10 (Advanced Choreography):** Complex scroll-triggered reveals, parallax, scroll-driven animation (CSS `animation-timeline` or GSAP ScrollTrigger). Use Motion hooks. **NEVER use `window.addEventListener('scroll')`** - it is a hard ban, not a "prefer-not." See Section 5.D for the allowed alternatives.
-
-### VISUAL_DENSITY (Level 1-10)
-* **1-3 (Art Gallery):** Lots of white space. Huge section gaps (`py-32` to `py-48`). Expensive, clean.
-* **4-7 (Daily App):** Standard web app spacing (`py-16` to `py-24`).
-* **8-10 (Cockpit):** Tight paddings. No card boxes; 1px lines separate data. Mandatory: `font-mono` for all numbers.
-
----
+## 7. DIAL DEFINITIONS (externalized)
+各拨盘等级的完整技术定义外置于 `reference/dial-definitions.md`：需确认 DESIGN_VARIANCE / MOTION_INTENSITY / VISUAL_DENSITY 各级别的具体行为范围时读取。
 
 ## 8. DARK MODE PROTOCOL
 
@@ -355,162 +338,17 @@ Open the page in both modes during development. Do not ship a page you've only s
 
 ---
 
-## 9. AI TELLS (Forbidden Patterns)
-
-Avoid these signatures unless the brief explicitly asks for them.
-
-### 9.A Visual & CSS
-* **NO neon / outer glows** by default — inner borders or subtle tinted shadows.
-* **NO pure black (`#000000`)** — off-black, zinc-950, charcoal.
-* **NO oversaturated accents** — desaturate to blend with neutrals.
-* **NO excessive gradient text** on large headers.
-* **NO custom mouse cursors** — outdated, accessibility- and perf-hostile.
-
-### 9.B Typography
-* **AVOID Inter as default** (Section 4.1; override path exists).
-* **NO oversized H1s that just scream** — control hierarchy with weight + color, not raw scale.
-* **Serif for editorial / luxury / publication only**, never dashboards.
-
-### 9.C Layout & Spacing
-* Mathematically consistent padding/margins; no awkward floating gaps.
-* **NO 3-column equal feature cards** — use 2-column zig-zag, asymmetric grid, scroll-pinned, or horizontal-scroll alternatives.
-
-### 9.D Content & Data ("Jane Doe" Effect)
-* **NO generic names** ("John Doe", "Sarah Chan") → creative, realistic, locale-appropriate.
-* **NO generic avatars** (SVG "egg", Lucide user icons) → believable photo placeholders or specific styling.
-* **NO fake-perfect numbers** (`99.99%`, `50%`, `1234567`) → organic messy data (`47.2%`, `+1 (312) 847-1928`).
-* **NO startup-slop brand names** ("Acme", "Nexus", "SmartFlow") → contextual names that sound real.
-* **NO filler verbs** ("Elevate", "Seamless", "Unleash", "Next-Gen", "Revolutionize") → concrete verbs only.
-
-### 9.E External Resources & Components
-* **NO hand-rolled SVG icons** — Phosphor / HugeIcons / Radix / Tabler; Lucide on explicit request only. Decorative SVGs strongly discouraged (4.8).
-* **NO div-based fake screenshots** — full ban in 9.F.
-* **NO broken Unsplash links** — `https://picsum.photos/seed/{descriptive-string}/{w}/{h}`, generated placeholders, or actual assets.
-* **shadcn/ui** allowed but NEVER in default state — customize radii, colors, shadows, typography to the project aesthetic. Code ships visually clean and meticulously refined.
-
-### 9.F Production-Test Tells (banned outright)
-
-Real LLM-test signatures of "trying to look designed." Hard bans unless the brief explicitly calls for one.
-
-**Hero & top-of-page**
-* **NO version labels in the hero** (`V0.6`, `BETA`, `INVITE-ONLY PREVIEW`, `EARLY ACCESS`, `ALPHA`) — only for briefs explicitly about launch / preview status.
-* **NO "Brand · No. 01"-style sub-eyebrows** ("Marrow · No. 01 · The 6-quart"). Skip.
-
-**Section numbering & micro-labels**
-* **NO section-number eyebrows** (`00 / INDEX`, `001 · Capabilities`, `06 · how it works`) — eyebrows name the topic in plain language, never enumerate.
-* **NO `01 / 4` pagination on images or bento tiles.**
-* **NO `Scroll · 001 Capabilities`-style scroll cues** — a simple arrow or "Scroll" is enough, no section-number prefix.
-* **NO "Index of Work, 2018-2026"-style range labels** as eyebrows — say what the section is.
-
-**Separators & dots**
-* **The middle-dot (`·`) is rationed: max 1 per line** in metadata strips — never the default separator for everything; prefer line breaks, hairlines, or columns.
-* **NO decorative colored status dots** on lists/nav/badges — acceptable ONLY for real semantic state (server status, availability flag), sparingly (this ban is absolute: repeated in Locale section below intentionally).
-
-**Em-dashes & typography flourishes**
-* **Em-dash (`—`): completely banned everywhere** — the full non-negotiable rule is 9.G below.
-* **NO `<br>`-broken-and-italicized headlines** as a default "design move" ("for thirty\<br\>*years.*") — headlines read naturally first.
-* **NO vertical rotated text** ("INDEX OF WORK 2018-2026" at 90°) — agency cliché; only for explicit agency / Awwwards / experimental briefs serving real composition.
-* **NO crosshair / hairline grid lines as decoration** — only when they organize real content.
-
-**Fake product previews**
-* **NO div-based fake product UI anywhere (hero worst)** — fake task lists / terminals / dashboards from styled divs is the #1 LLM-design Tell. Real screenshot, generated image, real mini component preview, or none.
-* **NO fake version footers inside fake screenshots** ("v0.6.2-rc.1", "last sync 4s ago · main").
-
-**Marketing-copy Tells**
-* **NO "Quietly in use at" / "Quietly trusted by"** — "Trusted by", "Used at", "Customers include", or no heading.
-* **NO poetic section labels** ("From the field", "Field notes", "On our desks", "Loose plates") — plain functional labels ("Testimonials", "Latest writing") or none.
-* **NO mock-humble industry-references in body copy.**
-* **NO micro-meta-sentences under eyebrows** — Eyebrow + Headline + Body is enough.
-* **NO generic step labels** ("Stage 1/2/3", "Phase 01/02/03", "Pass One/Two/Three") — the step content IS the label; if progression needs showing, use the verb-noun directly ("Install", "Configure", "Ship").
-
-**Pills, labels and version stamps**
-* **NO pills/labels/tags overlaid on images** (`Brand · 02`, `PLATE · BRAND`) — image speaks alone or caption below (outside the image).
-* **NO photo-credit captions as decoration** (`Field study no. 12 · Ines Caetano`, `Plate 03 · House archive`) — credit only a real photographer of a real photo; otherwise functional one-liner or none.
-* **NO version footers on marketing pages** (`v1.4.2`, `Build 0048`) — devtool fixtures, not landing-page content.
-* **NO "Reservation 412 of 800" live-stock counters** — only for explicit limited-run waitlists with real data.
-
-**Decoration text strips**
-* **NO decoration text strip at hero bottom** (`BRAND. MOTION. SPATIAL.`, `TYPE / FORM / MOTION`, `ESTD. 2018 · LISBON`) — only when it carries real navigable links or real status info.
-* **NO floating top-right sub-text in section headings** — put sub-text under the headline or build a clean aligned 2-column header; a tiny corner paragraph is the Tell.
-
-**Lists, dividers and scoring**
-* **NO `border-t` + `border-b` on every row** of long lists / spec tables — pick one border, use sparsely (alternatives in 4.9).
-* **NO scoring/progress bars with filled background tracks** — number + small icon, or tiny inline bar WITHOUT a track.
-
-**Locale, time, scroll cues**
-* **Locale / city / time / weather strips banned for 99% of briefs** ("Lisbon, working with founders", "Lisbon 14:23 · 18°C") — allowed ONLY for globally-distributed-studio / travel / physical-venue briefs; a single footer contact address is fine, atmospheric strips are not.
-* **Scroll cues banned** (`Scroll`, `↓ scroll`, "Scroll to explore", mouse-wheel icons) — if they have not scrolled yet they are looking at the hero; they know what scroll is.
-* **ZERO decorative status dots by default** — same rule as above (real semantic state only, max one per page section).
-
-### 9.G EM-DASH BAN (the single most-violated Tell)
-
-**Em-dash (`—`) is COMPLETELY banned — zero allowance.** No "limited use", no "natural language frequency", no "body copy is fine". Banned in headlines, eyebrows, labels, pills, buttons, captions, nav, body copy, quotes, attribution, alt text. Replacements:
-* Headlines/labels → period, comma, line break, or hairline.
-* Body copy → restructure: two sentences, comma, parentheses, or colon.
-* Quote attribution → spaced hyphen (` - `) or line break + smaller name.
-* En-dash (`–`) as separator is equally banned — date / number ranges (`2018-2026`, `€40-80k`) use a plain hyphen.
-
-Permitted dash characters: regular hyphen `-` (compound words, ranges, markup dividers) and the math minus (`-5°C`). A single visible `—` or `–` fails the Pre-Flight Check and must be rewritten. Binary rule: zero (historically ignored when phrased as "use sparingly").
-
----
+## 9. AI TELLS (externalized)
+AI slop 特征完整目录外置于 `reference/ai-tell-catalog.md`：生成前速查反模式 + Pre-Flight 逐条对照时读取（含 Production-Test Tells 与 Em-Dash Ban）。
 
 ## 10. REFERENCE VOCABULARY (externalized)
-模式命名词汇表外置于 `reference/pattern-vocabulary.md`：§4/§5/§11 引用布局模式名、或需向用户准确描述布局方案时读取，用既有命名，勿自造近义词。
-## 11. REDESIGN PROTOCOL
-
-This skill handles **greenfield builds AND redesigns**. Misclassifying the mode is the single biggest source of bad redesign output.
-
-### 11.A Detect the Mode (first action)
-* **Greenfield** - no existing site, or full overhaul approved. Dial baseline from Section 1.
-* **Redesign - Preserve** - modernise without breaking the brand. Audit first, extract brand tokens, evolve gradually.
-* **Redesign - Overhaul** - new visual language on top of existing content. Treat as greenfield for visuals; preserve content and IA.
-
-If ambiguous, ask **once**: *"Should this redesign preserve the existing brand, or are we starting visually from scratch?"*
-
-### 11.B Audit Before Touching
-Document the current state before proposing changes:
-* **Brand tokens** - primary / accent colors, type stack, logo treatment, radii.
-* **Information architecture** - page tree, primary nav, key conversion paths.
-* **Content blocks** - what exists, what's doing work, what's filler.
-* **Patterns to preserve** - signature interactions, recognisable hero, copy voice.
-* **Patterns to retire** - AI-slop tells, broken layouts, dead links, generic stock imagery, perf traps.
-* **Dial reading of the existing site** - infer current `DESIGN_VARIANCE` / `MOTION_INTENSITY` / `VISUAL_DENSITY`. That's your starting point, not the baseline.
-* **SEO baseline** - current ranking pages, meta titles, structured data, OG cards. **SEO migration is the #1 redesign risk.**
-
-### 11.C Preservation Rules
-* **Do not change information architecture** unless asked. Keep page slugs, anchor IDs, primary nav labels stable for SEO and muscle memory.
-* **Extract brand colors before applying Section 4.2.** A brand that is already purple stays purple - apply the LILA RULE's override.
-* **Preserve copy voice** unless asked for a rewrite. Visual modernisation ≠ content rewrite.
-* **Honor existing accessibility wins.** Do not regress focus states, alt text, keyboard nav, contrast.
-* **Respect existing analytics events.** Do not rename buttons, form fields, section IDs that downstream tracking depends on.
-
-### 11.D Modernisation Levers (priority order)
-Apply in order - stop when the brief is satisfied:
-1. **Typography refresh** - biggest visual lift per unit of risk.
-2. **Spacing & rhythm** - increase section padding, fix vertical rhythm.
-3. **Color recalibration** - desaturate, unify neutrals, keep brand accent.
-4. **Motion layer** - add `MOTION_INTENSITY`-appropriate micro-interactions to existing components.
-5. **Hero & key-section recomposition** - restructure top-of-funnel using Section 10 vocabulary.
-6. **Full block replacement** - only when the existing block is unsalvageable.
-
-### 11.E Decision Tree: Targeted Evolution vs Full Redesign
-* IA, content, and SEO sound → **targeted evolution** (Levers 1-4). ~70% of value at ~40% of risk.
-* Visual debt is structural (broken IA, no design system, broken mobile) → **full redesign** with strict content preservation.
-* Brand itself is changing → **greenfield**.
-
-### 11.F What Never Changes Silently
-Never modify without explicit user approval:
-* URL structure / route slugs.
-* Primary nav labels.
-* Form field names or order (breaks analytics + autofill).
-* Brand logo or wordmark.
-* Existing legal / consent / cookie copy.
-
----
+模式命名词汇表外置于 `reference/pattern-vocabulary.md`：§4/§5 或 `reference/redesign-protocol.md` 引用布局模式名、或需向用户准确描述布局方案时读取，用既有命名，勿自造近义词。
+## 11. REDESIGN PROTOCOL (externalized)
+重设计完整协议外置于 `reference/redesign-protocol.md`：Brief 判定为 redesign 时**生成前完整读取**（含模式检测 / 审计清单 / 保留规则 / 不可静默修改清单）。
 
 ## 12. COMPONENT APPROACH (no generic block library - by design)
 
-预置代码只存在于**机械层**：`showcase/_skeleton.html`（deck 舞台机械）与 `reference/motion-skeletons.md`（GSAP 动效骨架）。通用版式/装饰积木（hero / pricing / bento…）**刻意不做**：可复用的页面区块配方会把每个项目推向同一模板——正是 §4.7 版式去重、§9 AI-Tells 与 check-structure 反趋同门要防的病。风格层的"积木"由素材库承担（每套 DESIGN.md 的 components / signature moves）。若未来 longform 路径出现组件级重复失败，以 `reference/` 模式片段形式补充，不建独立 blocks/ 架构。
+预置代码只存在于**机械层**：`showcase/_skeleton.html`（deck 舞台机械）与 `reference/motion-skeletons.md`（GSAP 动效骨架）。通用版式/装饰积木（hero / pricing / bento…）**刻意不做**：可复用的页面区块配方会把每个项目推向同一模板——正是 §4.7 版式去重、AI-Tells (`reference/ai-tell-catalog.md`) 与 check-structure 反趋同门要防的病。风格层的"积木"由素材库承担（每套 DESIGN.md 的 components / signature moves）。若未来 longform 路径出现组件级重复失败，以 `reference/` 模式片段形式补充，不建独立 blocks/ 架构。
 ## 13. OUT OF SCOPE
 
 This skill is NOT for:
@@ -525,216 +363,11 @@ If the brief is one of the above, **say so explicitly**, point to the right tool
 
 ---
 
-## 14. FINAL PRE-FLIGHT CHECK
+## 14. FINAL PRE-FLIGHT CHECK (externalized)
+完整 Pre-Flight Checklist 外置于 `reference/pre-flight-checklist.md`：**生成完成后、交付前逐项执行**。标注 [auto] 的项可用 `python showcase/check-landing.py <html>` 自动验证。
 
-Run this matrix before outputting code. This is the last filter.
-
-**THIS IS NOT OPTIONAL. Run every box. If any box fails, the output is not done.**
-
-- [ ] **Brief inference** declared (Section 0.B one-liner)?
-- [ ] **Dial values** explicit and reasoned from the brief, not silently using baseline?
-- [ ] **Design system** chosen from Section 2 if applicable, or aesthetic labeled honestly?
-- [ ] **Redesign mode** detected and audit performed (if applicable, Section 11)?
-- [ ] **ZERO em-dashes (`—`) anywhere on the page.** Headlines, eyebrows, pills, body, quotes, attribution, captions, buttons, alt text. Zero. (Section 9.G - non-negotiable.)
-- [ ] **Page Theme Lock**: ONE theme (light, dark, or auto) for the whole page. No section flips to inverted mode mid-page (Section 4.11)?
-- [ ] **Color Consistency Lock**: one accent color used identically across all sections (Section 4.2)?
-- [ ] **Shape Consistency Lock**: one corner-radius system applied consistently (Section 4.4)?
-- [ ] **Button Contrast Check**: every CTA text is readable against its background (no white-on-white, WCAG AA 4.5:1)?
-- [ ] **CTA Button Wrap**: no CTA label wraps to 2+ lines at desktop?
-- [ ] **Form Contrast Check**: form inputs, placeholders, focus rings, labels all pass WCAG AA against the section background?
-- [ ] **Serif discipline**: if a serif is used, it is NOT Fraunces or Instrument_Serif (or it is, with explicit brand justification)? Different serif from your previous project?
-- [ ] **Premium-consumer palette check**: if the brief is premium-consumer (cookware / wellness / artisan / luxury), the palette is NOT the AI-default beige+brass+oxblood+espresso family? Different family from your previous premium-consumer project?
-- [ ] **Italic descender clearance**: every italic word with `y g j p q` has `leading-[1.1]` min + `pb-1` reserve?
-- [ ] **Hero fits the viewport**: headline ≤ 2 lines, subtext ≤ 20 words AND ≤ 4 lines, CTA visible without scroll, font scale planned around image?
-- [ ] **Hero top padding**: max `pt-24` at desktop, hero content does not float halfway down the viewport?
-- [ ] **Hero stack discipline**: max 4 text elements in hero (eyebrow OR brand strip, headline, subtext, CTAs)? No tiny tagline below CTAs, no trust micro-strip in hero?
-- [ ] **EYEBROW COUNT (mechanical)**: count instances of `uppercase tracking` micro-labels above section headlines across all components. Count ≤ ceil(sectionCount / 3)? Hero counts as 1.
-- [ ] **Split-Header Ban**: no "left big headline + right small explainer paragraph" pattern as a section header (vertical stack instead)?
-- [ ] **Zigzag Alternation Cap**: no 3+ consecutive sections with the same image+text-split layout?
-- [ ] **No Duplicate CTA Intent**: no two CTAs with the same intent ("Get in touch" + "Let's talk" both on page = Fail)?
-- [ ] **Logo wall = logo only**: no industry / category labels printed below logos?
-- [ ] **Bento Background Diversity**: at least 2-3 bento cells have real visual variation (image, gradient, pattern), not all white-on-white text cards?
-- [ ] **"Used by / Trusted by" logo wall** lives UNDER the hero, not inside it, uses REAL SVG logos (Simple Icons / devicon) or generated SVG marks, NOT plain text wordmarks?
-- [ ] **Copy Self-Audit**: every visible string re-read, no grammatically-broken or AI-hallucinated phrases ("free on its past" type) shipped?
-- [ ] **Motion motivated**: every animation can be justified in one sentence (hierarchy / storytelling / feedback / state transition), no GSAP-for-show?
-- [ ] **Marquee max-one-per-page**: no two horizontal marquees on the same page?
-- [ ] **Navigation on ONE line** at desktop, height ≤ 80px?
-- [ ] **Section-Layout-Repetition** check: no two sections share the same layout family (at least 4 different families across 8 sections)?
-- [ ] **Bento has rhythm AND exact cell count** (N items → N cells, no empty cells in middle or at end)?
-- [ ] **Long lists use the right UI component** (not default `<ul>` with `divide-y` for > 5 items - see Section 4.9 alternatives)?
-- [ ] **Real images used** (gen-tool first, then Picsum-seed, then explicit placeholder slots) - NO div-based fake screenshots, NO hand-rolled decorative SVGs, NO pure-text minimalism?
-- [ ] **No pills/labels overlaid on images** (no `Plate · Brand`, no `Field notes - journal`)?
-- [ ] **No photo-credit captions as decoration** (`Field study no. 12 · Ines Caetano`)?
-- [ ] **No version footers** (`v1.4.2`, `Build 0048`) on marketing pages?
-- [ ] **No micro-meta-sentences** under eyebrows ("Each of these is a feature we ship today...")?
-- [ ] **No decoration text strip at hero bottom** (`BRAND. MOTION. SPATIAL.`)?
-- [ ] **No floating top-right sub-text** in section headings?
-- [ ] **No scoring/progress bars with filled background tracks** as comparison visuals?
-- [ ] **No locale / city-name / time / weather strips** unless brief is genuinely globally-distributed or place-focused?
-- [ ] **No scroll cues** (`Scroll`, `↓ scroll`, `Scroll to explore`)?
-- [ ] **No version labels in hero** (V0.6, BETA, INVITE-ONLY) unless the brief is a launch?
-- [ ] **No section-numbering eyebrows** (`00 / INDEX`, `001 · Capabilities`, `06 · how it works`)?
-- [ ] **No decorative dots** (zero by default, only for real semantic state)?
-- [ ] **No `border-t` + `border-b` on every row** of long lists / spec tables?
-- [ ] **Content density** sane: no 20-row data tables, no fake-precise specs without justification, ≤ 25-word sub-paragraphs by default?
-- [ ] **Quotes ≤ 3 lines** of body, attribution clean (no em-dash)?
-- [ ] **Motion claimed = motion shown**: if `MOTION_INTENSITY > 4`, page actually animates, not just claimed?
-- [ ] **GSAP sticky-stack / horizontal-pan** implemented per `reference/motion-skeletons.md` canonical skeleton (`start: "top top"`, `pin: true`, correct scrub)?
-- [ ] **No `window.addEventListener('scroll')`** - using Motion `useScroll()` / ScrollTrigger / IntersectionObserver / CSS scroll-driven animations only?
-- [ ] **Reduced motion** wrapped for everything `MOTION_INTENSITY > 3`?
-- [ ] **Dark mode** tokens defined and tested in both modes?
-- [ ] **Mobile collapse** explicit (`w-full`, `px-4`, `max-w-7xl mx-auto`) for high-variance layouts?
-- [ ] **Viewport stability**: `min-h-[100dvh]`, never `h-screen`?
-- [ ] **`useEffect` animations** have strict cleanup functions?
-- [ ] **Empty / loading / error** states provided?
-- [ ] **Cards omitted** in favor of spacing where possible?
-- [ ] **Icons** from an allowed library only (Phosphor / HugeIcons / Radix / Tabler), no hand-rolled SVG paths?
-- [ ] **Motion** isolated in client-leaf components with `'use client'` at the top, memoized?
-- [ ] **No AI Tells** from Section 9 (Inter as default, AI-purple, three-equal cards, Jane Doe, Acme, "Quietly in use at")?
-- [ ] **Core Web Vitals** plausibly hit (LCP < 2.5s, INP < 200ms, CLS < 0.1)?
-- [ ] **One design system** per project (no Material + shadcn mixed)?
-
-If a single checkbox cannot be honestly ticked, the page is not done. Fix it before delivering.
-
----
-
-## 15. DECK MODE (Fixed-Stage Slides) - Incremental Rules
-
-Applied when the brief is a presentation deck or a fixed set of slides (see 0.E). DECK MODE rules override Sections 1-14 wherever they conflict. Output is a single-file standalone HTML (no build step), 1920x1080 stage, 8 slides by default, fit-scaled to any viewport.
-
-### 15.1 Default Page Plan (8 slides)
-1. Cover (brand wordmark + hero statement + primary CTA)
-2. Agenda / principles
-3-5. Feature / capability pages (2-3 pages, flow layout)
-6. Data or quote page (stats, tables, testimonial)
-7. Product / example page (console, UI mock, case)
-8. Closing CTA (repeat wordmark + final action)
-Adjust page count to the brief, but every slide must satisfy 15.3-15.6.
-
-### 15.2 Deterministic Stage (non-negotiable)
-- Fixed stage 1920x1080. One `<section class="slide">` per page: `position:absolute; inset:0; width:1920px; height:1080px; overflow:hidden`.
-- Fit to viewport with ONE JS helper: `factor = min(vw/1920, vh/1080)`, center via `transform: translate(x,y) scale(factor)` on a stage wrapper. Never size the stage in vw/vh units.
-- Slide switching: toggle `.active` / `.visible` classes (visibility + opacity + pointer-events), NEVER `display:none`.
-- Navigation: `?slide=N` deep link, keys ← → Space Home End, touch swipe, `prefers-reduced-motion`, `@media print` renders all slides.
-- Speaker notes (presenter mode, recommended): slides may carry a `data-note` per slide; pressing `N` toggles an overlay showing the current slide's note (time + page + note). Optional presenter-sync via `postMessage`/`StorageEvent` for a second window. Keep the notes OUT of the visible slide composition (they are chrome-layer, not content).
-- Deck chrome: brand wordmark inside each slide at top 56px / left 120px; bottom-center clickable dot-progress navigation wrapped in a pill capsule (one dot per slide; active dot solid + slightly enlarged), NO on-screen keyboard hint text. Rules for the capsule:
-  - Width is content-driven (`fit-content`): it grows automatically as slide count changes.
-  - Color adapts to the slide background: capsule background = theme's main body-text color at ~8% alpha + same-color hairline border; dots inherit that color. Light background -> dark navigation; dark / saturated background -> light navigation. Source of truth is the theme's body/primary text variable, never a hardcoded hex.
-  - `.nav-dot` is a `<button>`: it MUST set `color: inherit`, otherwise `currentColor` resolves to the UA default black and breaks contrast on dark themes.
-  - Inject the theme body-text color explicitly on the pill container (`color: var(--color-...)`): do NOT rely on inheriting from the chrome bar's own color, which is a muted gray that washes the capsule out on light backgrounds.
-  - Treat the capsule as a three-token surface, not a single `currentColor` effect: expose `--nav-pill-fg`, `--nav-pill-bg`, and `--nav-pill-border`, plus dark-tone fallbacks `--nav-pill-fg-dark`, `--nav-pill-bg-dark`, and `--nav-pill-border-dark`. Provide an `rgba()` fallback before the `color-mix()` enhancement; do not assume `color-mix()` support.
-  - For a deck whose slides switch between light, dark, saturated, gradient, or image-led backgrounds, mark the affected slide with `data-nav-tone="dark"`. The controller must mirror that state to `.dot-nav[data-tone="dark"]`, so the capsule remains readable while preserving the series palette. Do not infer a single tone from the first slide and reuse it for the whole deck. If a deck uses only one tone, it still must declare the semantic tokens explicitly rather than relying on UA defaults.
-  - Add a restrained `backdrop-filter` and shadow only as legibility aids. Under `prefers-reduced-transparency: reduce`, disable blur and use an opaque theme surface. The capsule must remain compact chrome, not become a card or a second content panel.
-  - Class must be namespaced (`.nav-dot`) to avoid clashing with in-page decorative dots.
-  - **CAPSULE RENDERING HARD RULE (2026-08-21, 30 套全量踩坑)**：胶囊背景/描边用 `color-mix(in srgb, currentColor calc(var(--nav-pill-alpha) * 100%), transparent)`。**color-mix 的混合比例必须是百分比**——直接写 `var(--nav-pill-alpha)`（值 `0.08`，无单位数字）或裸数字，整条声明会 invalid-at-computed-value，背景/描边退回全透明，胶囊视觉消失（只剩裸圆点）。`rgba()` 里的 0-1 数字合法，不受此限。`check-decks.py` 已含对应断言（每页 `.dot-nav` 背景 alpha>0.01 且描边 ≥1px）。
-- 以上舞台结构（stage/缩放/切页/导航胶囊/print/reduced-motion）的事实骨架参考：`showcase/_skeleton.html`（373 行可运行骨架，新 deck 从它起步改造，勿凭记忆重写舞台机械）。
-
-### 15.3 Value-Layer Fidelity Boundary (highest-leverage rule)
-- `tokens.json` is the ONLY numeric source. `variables.css` / `theme.css` are implementation references. `DESIGN.md` is the fact source. Never design from screenshots or intuition.
-- Palette, radii, font names: use EXACTLY the source tokens, 1:1. Typography sizes and spacing: multiply by 2 (web design → stage). Line-height: use the source `--leading-body` UNMODIFIED, applied to EVERY body-like class (`.body`, `.body-muted`, `.body-on-color`, `.card-body`, ...). Fixing only the main `.body` class is a known regression.
-- Fonts: load the DESIGN.md substitute via Google Fonts with the fallbacks listed in the source; on load failure fall back to those substitutes, never to the default sans.
-- 素材模式生成的 deck 必须在 `<head>` 写来源标记 `<meta name="design-source" content="<style-slug>">`：包外目录 deck 靠它被 check-decks.py 用素材权威行高校验（缺标记时降级为 deck 自身声明自洽检查）。
-- **Boundary vs freedom**: this section only guards the fidelity of the TOKENS (what the palette / type / radii ARE). HOW to compose colors, assign type roles, and land the visual voice is the model's creative call under Section 16 - do not freeze it here.
-
-### 15.4 Layout Hard Rules
-- Flow layout inside slides. NO absolute-positioned content (known canvas overflow bug).
-- Height budget: content must not cross y=900. Bottom 160px is a safety zone reserved for chrome.
-- Absolute decorations (bubbles, triangles, shapes) must be checked for geometric overlap with the content block.
-- Radii, shadows, button-corner direction follow the DESIGN.md signature literally.
-- Remember line-height increases push card bottoms down, re-verify 15.6.2 after any line-height change.
-- Budget the height IN THE FIRST DRAFT: display-scale headlines (e.g. 90px source x2 = 180px) spanning two lines, and dense multi-card/multi-table grids, are the highest-frequency overflow points. Compress margins and paddings up front, leave margin before the QA pass.
-
-### 15.5 Story-Reveal Motion (v5 editorial expo - reference-deck-verified)
-Transition-driven, driven by `.slide.visible` (NOT CSS `animation` + JS re-trigger):
-- No slide-level translate or transition: the slide appears instantly, then its elements tell the story one by one.
-- Reveal base state: `opacity:0; transform: translateY(28px)`. `.slide.visible .reveal` → `opacity:1; transform: translateY(0)`. Transition: `opacity/transform 0.7s cubic-bezier(0.16, 1, 0.3, 1)` (ease-out expo). Defined once as CSS tokens `--ease-out-expo` / `--duration-normal` in `:root`.
-- Stagger via `transition-delay` on `.slide.visible .reveal.dN`: d1 0.12s / d2 0.24s / d3 0.36s / d4 0.48s (0.12s steps). Sequence matters: hero title → subhead → CTA; list items top-to-bottom; card grids left-to-right; all via d1-d4 (or finer by theme).
-- Leaving a slide simply removes `.visible` — the reverse transition (elements slide down 28px and fade out) IS the exit animation. No extra code, no JS re-trigger needed in showSlide beyond toggling `.active` / `.visible`.
-- Data-viz on entry: SVG line charts draw left-to-right (`.chart-line` with `pathLength="1"`, `stroke-dasharray:1` / `stroke-dashoffset:1 → 0` on `.visible`, ~1.4s delay 0.5s); ring charts fill clockwise.
-- Interaction (hover on buttons / cards / link-arrow) must override the reveal transition to snappy timing (`.slide.visible [class*="btn"], .slide.visible .artifact, .slide.visible .link-arrow { transition: ... 0.2s ease }`).
-- FORBIDDEN: large-delay chunked stagger ("block by block"), CSS `animation`-based reveals (forces JS re-trigger hacks), scroll-driven reveals.
-- Banners / marquees: static large centered text only. NEVER scrolling marquees (unreadable at any speed).
-- `prefers-reduced-motion`: collapse all animations/transitions to instant.
-
-### 15.6 Mandatory QA Gates (run all four; none may be skipped)
-1. **Value-layer check**: every color used in the HTML must be inside the source palette (tokens.json colors). This catches the biggest failure mode (inventing palettes). Reference implementation: `python showcase/check-values.py <slug 或 deck 目录>`（静态扫描，无需浏览器；包外 deck 需 `--style <slug>` 或 `design-source` 标记定素材基准，无自洽降级）. In **自由发挥模式** this gate downgrades to "declared-token self-consistency" - every color/font used must be inside the `freeplay-declaration.md` ②③ declared token sets (no stray colors/fonts beyond what you declared; the deck must match its own declaration).
-2. **Automated deck check**: reference implementation `showcase/check-decks.py <slug 或 deck 目录>`（file:// 直读，无需起 HTTP 服务；需 playwright + Chrome）. It asserts per slide: every body-like computed line-height == the leading baseline (±0.02), visible content bottom <= 900, and nav-pill visibility/contrast. It excludes decor elements (hero-art / glow-* / bar-* / marquee) and fixed chrome. 行高基准解析：showcase 套（slug）取素材 `variables.css` 的 `--leading-body`（权威，不变）；包外用户 deck 依次取 `--style <slug>` → deck `<head>` 的 `<meta name="design-source">` 标记（15.3 契约）→ deck 自身 `:root --leading-body`（自洽降级，输出注明）。In **自由发挥模式** there is no source `--leading-body`; the line-height target is the declaration's own body line-height, and the safety-zone y<=900 check still runs — pass `--freeplay`（声明文件优先读 deck 旁 `freeplay-declaration.md`，回退包内模板）for this mode.
-3. **Visual QA (capability-adaptive)**: Chrome headless `?slide=N` screenshots at 1920x1080 (工具 `python showcase/shot-all-slides.py <slug 或 deck 目录>`，file:// 直读无需起服务；showcase 套截到 `showcase/<slug>/screenshots/`，包外 deck 截到 deck 旁 `screenshots/`), then an inspection by whoever CAN see images: a native multimodal main model inspects directly; a text-only main model must delegate to a vision-capable sub-agent (e.g. a vision-reader). Never skip the visual pass just because the main model can't see. Covers palette adherence, signature moves, overflow below y=900, crop / overlap, and the bottom capsule on at least one light slide, one dark/saturated slide, and one gradient/photo-led slide. Confirm that the capsule has a visible surface boundary, that inactive dots remain legible, and that the active dot is distinguishable without overpowering the material style.
-Arbitration (applies to ANY vision source - multimodal model or sub-agent): color / corner-radius / line-spacing judgments are UNRELIABLE (bone-white vs white confusion, 8px radius misread, 1.0 line-height reported as "comfortable"). Confirm via CSS computed values + pixel measurement before changing code.
-4. **Structure anti-convergence**: run `python showcase/check-structure.py [<slug 或 deck 目录>]`（静态分析；包外 deck 需 `--style <slug>` 或 `design-source` 标记定契约基准）. It inspects middle slides 2-6 and requires at least two distinct, style-specific DOM/CSS signals; generic `card`, `quote`, `stat`, `frame`, and wordmark scaffolding does not count. The allowed middle-expression families are: data = real data cards/charts; newspaper = multi-column layout; illustration = full illustration plus side notes; product = product entity/UI artifact; playful = stickers, annotations, hand-drawn arrows; industrial = numbering, spec tables, engineering callouts. A single quote or breathing-space slide may be a deliberate rhythm change; the check warns only when more than half of the middle slides lose identifiable signals.
-
-### 15.7 Deck-Specific Tells (banned in DECK MODE)
-- Invented palette colors outside tokens.json (the #1 rework cause)
-- Content crossing y=900 or overflowing the 1920x1080 canvas
-- Decorative shapes overlapping text
-- Body line-height drifting from the source `--leading-body` (including sibling classes)
-- Scrolling banners, chunked stagger reveals
-
-### 15.8 Customization Contract (clone-friendly CONFIG block)
-Every generated deck MUST expose its adjustable parameters as named CSS custom properties, grouped in ONE clearly-marked `/* ════ CONFIG ... ════ */` block at the top of the `<style>` (right after the value-layer `:root`), each line carrying a short Chinese comment that names the parameter and gives the common range. Cloners edit ONLY that block and refresh - no build step.
-
-Fixed token contract (names identical across all decks; defaults = the verified reference feeling):
-- **Motion**: `--motion-ease` (default `cubic-bezier(0.16,1,0.3,1)`), `--motion-duration` (0.7s), `--motion-distance` (28px), `--motion-stagger-step` (0.12s)
-- **Nav pill**: `--nav-dot-size` (14px), `--nav-dot-gap` (18px), `--nav-pill-pad-y` (14px), `--nav-pill-pad-x` (28px), `--nav-pill-alpha` (0.08), `--nav-pill-border-alpha` (0.28), `--nav-pill-shadow-alpha` (0.12), `--nav-pill-blur` (10px), `--nav-active-scale` (1.15), `--nav-hover-scale` (1.35). The semantic surface tokens (`--nav-pill-*`) must remain in the same CONFIG block when a deck needs brand-specific tuning.
-- **Layout**: `--safety-bottom` (160px), `--frame-pad-top` (112px), `--frame-pad-x` (120px)
-- **Data-viz**: `--chart-draw-duration` (1.4s)
-
-Value-layer tokens from tokens.json stay 1:1 and do NOT go into CONFIG (they are the material contract; editing them breaks source fidelity). `.reveal`, `.slide`, and `.nav-dot` rule bodies must reference the CONFIG variables (`var(--motion-*)`, `var(--nav-*)`, `var(--safety-bottom)` ...), not hardcoded numbers.
-
-### 15.9 Share & Export (P2 — deck delivery, reference implementation in showcase/)
-Deck delivery happens in three dialects; pick by audience:
-
-1. **本地导出 PDF** — `python showcase/export-pdf.py <slug 或 deck 目录>` → `.pdf`。showcase 样品按 slug（产物在 `showcase/exports/`）；**用户自己的 deck** 传包外任意含 index.html 的目录路径，产物落在 deck 旁边。deck 经 file:// 直读，无需起服务；`../fonts` 相对引用按目录解析（字体库从 `showcase/fonts/` 拷到 deck 同级，与部署暂存同结构）。8 页 16:9 落版（骨架 `@media print` 每 slide 一页，脚本注入 `@page size` 保证不缩放不裁切）。适合打印、评审、存档。
-2. **本地导出 PPTX** — `python showcase/export-pptx.py <slug 或 deck 目录>` → `.pptx`，输出位置规则同上。逐页截 1920×1080 全幅图嵌 16:9 幻灯片，与浏览器所见 1:1。适合发给不改代码的同事继续编辑。
-3. **公开 URL 分享** — 动手前**先完整读取 `deploy-guide.md`**（部署规范/AI 代理执行手册，本节仅要点摘要）：环境自备自检、Vercel / 飞书妙搭两条出口的完整流程、字体改造与失败处理都在该文档。要点：
-   - **Vercel**：默认部署**用户自己的 deck**（暂存 `<deck>/ + fonts/` 保持 `../fonts` 相对结构后 `vercel deploy --prod --yes`）；样品整站在 `showcase/` 内部署（`.vercelignore` 排除 exports/本地截图；根落地页 `showcase/index.html` 自动跳图廊）。
-   - **飞书妙搭**：单 deck 创意模式应用（`+create --app-type html` → `+init` → push `sprint/default` → `+release-create` / `+release-get` 轮询 → `/page/<meta_token>` 链接，开发态=发布态）。**字体必须先换官方镜像** `https://miaoda.feishu.cn/fonts/css2`（平台资源不进 git；样品查 `deck-font-map.json`、用户 deck 自动探测字族并与 fonts.css 求交；斜体族用 `ital,wght` 双轴；未知字族不进查询，否则 css2 整条 400 全字体失败）。`+html-publish` 为旧链路勿用；重部署复用应用不重复 `+create`。
-   - 登录授权（`vercel login` / `lark-cli auth login --domain apps`）属用户操作；部署前 deck 必须已过 15.6 QA。
-
-**字体自托管（强制，2026-08-19 起）**：deck 字体一律用本地共享字体库，禁止 Google Fonts 外链。原因：外链依赖观看者网络能否到达 `fonts.googleapis.com`/`fonts.gstatic.com`，国内/飞书生态观看者会回退系统字体，视觉掉档。实现：
-- 共享库 `showcase/fonts/`：62 个 latin 子集 `.woff2` + `fonts.css`（62 个 `@font-face`，只取 latin，内容为英文省体积）。覆盖 30 套实际用到的全部 23 个字族（Inter/JetBrains Mono/Archivo/Archivo Black/Anton/Bebas Neue/Fraunces/Source Serif 4/EB Garamond/Caveat/DM Sans/Alfa Slab One/Manrope/Bowlby One SC/Open Sans/Roboto Condensed/Nunito/Raleway/Space Grotesk/Noto Sans/Press Start 2P/VT323/Literata）。
-- 每个 deck 的 `<head>` 用 `<link rel="stylesheet" href="../fonts/fonts.css">` 引用（相对路径，`file://` 和 Vercel/妙搭都可用）。字体选择仍每套各异的品牌替代字体（素材 DESIGN.md 的 substitute 规则），只是文件不再依赖 Google。
-- 重建工具：`python showcase/fonts_download.py`（重新下载/增量）+ `python showcase/fonts_rewrite.py`（改写 deck 外链为本地引用）。
-- 改字体后必须重跑 QA：`check-values.py` + `check-decks.py` + `gallery-shots.py`（重截 gallery 封面）+ build-index.py（图廊回填）。截图用 `document.fonts.ready` 等待加载完成。
-
----
-
-## 16. STYLE CONTRACT (creative freedom - where the model decides)
-
-Section 15 locks the skeleton: page plan, stage, navigation, motion, layout safety, QA, CONFIG. The STYLE CONTRACT is NOT another rulebook. It is the agreement on what the model MUST respect while playing and where it has true freedom. Sections 15 and 16 together define a deck's output contract.
-
-### 16.1 What the model MUST respect (binding, from the material)
-- Style source of truth = the material `DESIGN.md` (facts) + `tokens.json` (only numeric source). Never screenshots, never echoing another style, never the model's own generic default. Anticipate the expected output is a deck that READS as that exact brand, not "a nice deck".
-- Palette, type, radii, shadows come EXACTLY from the source tokens (1:1; sizes/spacing x2). Zero invented colors or fonts.
-- 氛围与装饰手法可对照真实品牌官网的表现学习（`brand-style-reference.md` 的沉淀规则：官网是"表现标杆"、DESIGN.md 是"事实源"，学手法不照搬布局；背景纹理是 30 套普遍缺失项，优先从该报告找补）。
-- The material's USAGE constraints are the style's voice and are binding, not suggestions. Extract them from DESIGN.md Do's/Don'ts and obey. Examples that shipped: IKEA link-blue only for links / yellow only for activation; Steep sienna only on peach surfaces and chart strokes, max one peach card per page; Flying Papers serif 400-only with isolated italic phrases, accent card one per row; Raycast deep monitor system with a single signature pop color.
-
-### 16.2 Where the model is FREE TO PLAY (do NOT over-specify)
-- **Color composition**: how to use the palette inside its rules - emphasis order, surface hierarchy, where the one accent lands, contrast layering. Skill never dictating which accent on which page.
-- **Typographic voice**: role split of the substitute fonts (headline / body / micro-label), letter-spacing feel, editorial vs technical tone - decided from reading DESIGN.md.
-- **Page composition & "signature moves"**: italics placement, card geometry, data-viz style for that brand, layout personality - the model's judgment from the material.
-- **Copywriting / content voice** inside the 8-page plan: tone, microstructure, what each section says.
-
-### 16.3 Keeping freedom disciplined
-- Before code, write a 3-line "Style Read": palette voice / typographic voice / signature moves, each traceable to a DESIGN.md line (mirrors 0.B for the material).
-- In **自由发挥模式** the Style Read IS the `freeplay-declaration.md` (0.E) - no external DESIGN.md to trace to, so the declaration's own ②③④ sections are the trace anchor.
-- Every decorative decision must trace to source basis. If a decoration has no source line, drop it - restraint is the move (most brands here are restrained for reasons).
-- If a visual call cannot be sourced or justified, prefer the source's default restraint.
-
-### 16.4 Anti-slop guard (style layer)
-The deck must NOT converge to a generic AI look: no AI-purple, no default glassmorphism, no invented palette, no "three equal cards" if the source does not say so, no interpolation between styles. Enforcement = 15.6 gate 1 (value-layer ⊆ tokens) + the source usage constraints + 16.3 traceability.
-Anti-convergence warning (Zara-style self-reminder): when generating a BATCH of styles (e.g. the whole library), models tend to converge toward one comfortable look across generations. This is the core risk of a style library - every deck must stay distinguishable. Before each deck, re-read 16.3 Style Read and confirm the palette voice / typographic voice / signature moves genuinely differ from the previous deck's. If two adjacent decks read as "the same design," redo the stylistic calls.
-Structural anti-convergence: each style must declare at least two distinct middle-slide signals in `metadata/structure-contracts.json`, and the implementation must express its declared family rather than falling back to a shared card/grid recipe. Different families intentionally use different middle expressions: data cards/charts, newspaper columns, illustration with side notes, product/UI artifacts, playful stickers and annotations, or industrial numbered specifications and engineering callouts.
-
-### 16.5 CJK / Chinese Fallback Contract
-English-first decks work as-is. When deck content is Chinese or mixed CJK, apply a fallback system so the material's typographic voice survives the script change:
-- **Font mapping (per role)**: map each substitute font to a CJK-capable pairing drawn from the material's voice - display serif/sans → 思源宋体/思源黑体 (Noto Serif SC / Noto Sans SC) or a brand-appropriate display face (e.g. 站酷小薇体 for warm/editorial); body sans → 思源黑体 (Noto Sans SC); mono → keep the Latin mono for digits/latin + a CJK fallback (most monos lack CJK). Weights must match the material's weight budget (e.g. Steep serif 400-only → Noto Serif SC 400).
-- **Metric adjustments**: line-height bumps for CJK (~1.75-1.85 vs the Latin 1.35-1.5); letter-spacing returns to 0 (no negative tracking on CJK); NO `text-transform: uppercase` on CJK text; NO italic emphasis on CJK (use weight or color instead - mirrors Zara's rule).
-- **Spacing convention**: 盘古之白 - insert a space between CJK and Latin/digits (`使用 Claude`, not `使用Claude`).
-- **Loading**: add the CJK font to the Google Fonts `<link>` with `display=swap`, keeping the Latin substitute as primary so Latin glyphs render from the branded face and CJK auto-falls to the SC font.
-- **Re-verify**: after switching language, re-run 15.6 gates - the CJK line-height bump moves card bottoms and can push content past y=900.
-
----
+## 15-16. DECK MODE + STYLE CONTRACT (externalized)
+Deck 模式完整规则外置于 `reference/deck-mode.md`：0.E 判定为 Deck brief 时**生成前完整读取**（§15 舞台骨架 / QA / CONFIG + §16 风格合约 / CJK 兜底）。
 
 # APPENDICES (externalized to reference/)
 - **设计系统安装命令** → `reference/design-systems.md`：§2 选定设计系统、装依赖前读（命令是 reality anchor，防幻觉版本号）。

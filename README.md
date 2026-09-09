@@ -32,7 +32,43 @@ git clone --depth 1 https://github.com/changemaner/design-taste-frontend.git ~/.
 - **全量截图**。不入库，要时本地重截。`python showcase/shot-all-slides.py [slug 或 deck 目录]` 经 file:// 直读，showcase 套落在 `showcase/<slug>/screenshots/`，包外 deck 落在 deck 旁 `screenshots/`（前置是 playwright + Chrome）。仓库内预览以 gallery 三图为准。
 - **图廊**。浏览器打开 `showcase/gallery/index.html`，30 套成品一起挑。图廊只取 `showcase/gallery/<slug>/slide-0/4/7.png` 三张做轻量预览。
 
-## 风格速览（30 套素材 → 30 套成品）
+
+## v2 更新日志（渐进披露 + Landing QA）
+
+### SKILL.md 渐进披露拆分
+
+SKILL.md 从 77,533 chars（742 行）精简到 36,769 chars（375 行），降低 53%。5 个路由专属模块外置到 `reference/`，按需加载：
+
+| 外置文件 | 来源 | 触发时机 |
+|----------|------|----------|
+| `reference/deck-mode.md` | §15-16 | 0.E 判定为 Deck brief 时 |
+| `reference/pre-flight-checklist.md` | §14 | 生成完成后 QA 时 |
+| `reference/ai-tell-catalog.md` | §9 | 生成前速查 / Pre-Flight 对照 |
+| `reference/redesign-protocol.md` | §11 | Brief 为 redesign 时 |
+| `reference/dial-definitions.md` | §7 | 需查拨盘技术规格时 |
+
+所有交叉引用已同步更新（SKILL.md 内 9 处 + reference 文件内部多处），内容零遗漏。
+
+### check-landing.py — Landing Page 静态 QA
+
+新增 `showcase/check-landing.py`：42 项 Pre-Flight 自动检查，覆盖 SKILL.md §14 checklist 中可自动化的一半。纯 Python stdlib（regex + HTMLParser），无外部依赖，无需浏览器。
+
+```bash
+python showcase/check-landing.py path/to/landing.html          # 基础检查
+python showcase/check-landing.py path/to/landing.html --json   # JSON 输出
+python showcase/check-landing.py path/to/landing.html -v       # 显示全部
+python showcase/check-landing.py path/to/landing.html --skip em-dash,h-screen  # 跳过指定项
+```
+
+**检查分三层：**
+- **Tier 1（17 项 regex）**：em-dash 禁令 / h-screen 禁令 / Inter 默认字体 / 纯黑纯白 / 通用名 / 填充动词 / scroll cues / 版本标签 / section 编号 / AI-purple / 渐变文字 / 自定义光标…
+- **Tier 2（19 项计数）**：eyebrow 计数 / marquee 上限 / CTA 去重 / 图片数量 / 长列表 / 进度条 / 时区条 / icon 库 / 暗色模式 / reduced-motion / 设计系统混用 / premium 色板 / z-index / unsplash / emoji…
+- **Tier 3（6 项结构）**：hero stack / hero padding / nav 高度 / 表格密度 / bento 多样性 / 三等分卡片
+
+**验证状态**：41/42 项经 7 个测试文件验证（含 31 套 showcase deck 全量压力测试，0 崩溃 / 0 JSON 错误 / 0 函数异常）；2 个干净页面确认 0 误报。
+
+
+\（30 套素材 → 30 套成品）
 
 每套配 3 张预览截图（成品 deck 的 slide 0 / 4 / 7）和一段风格介绍，点图跳到该套成品 `showcase/<slug>/index.html`。想按色调、密度、用途筛选，开完整图廊 `showcase/gallery/index.html`。
 
@@ -287,7 +323,7 @@ design-taste-frontend/
 ├── annotation-guide.md           # 素材标注词表 / 指引（P0.2）
 ├── brand-style-reference.md      # 30 套品牌官网风格学习报告（表现手法借鉴规则）
 ├── deploy-guide.md               # 部署规范（Vercel / 飞书妙搭，AI 代理执行手册）
-├── reference/                    # 外置参考（触发式读取：动效骨架 / 设计系统安装命令 / canonical sources / liquid glass / 模式词汇表）
+├── reference/                    # 外置参考（触发式读取：deck mode / AI-tell catalog / pre-flight checklist / redesign protocol / dial definitions / motion skeletons / pattern vocabulary / design systems / canonical sources / liquid glass）
 ├── freeplay-declaration.md       # 自由发挥模式的自创风格声明模板
 ├── refero-styles/                # 30 套真实品牌素材（每套 DESIGN.md / tokens.json / variables.css / theme.css）
 ├── design-manifest.json          # 30 套选型 manifest（值层 + 审美标注，程序化生成可复跑）
@@ -298,6 +334,7 @@ design-taste-frontend/
     ├── check-decks.py            # 行高 / 安全区自动校验（QA gate 2）
     ├── check-structure.py        # 中段表达族 / 结构趋同检查（QA gate 4）
     ├── check-values.py           # 值层 1:1 校验（QA gate 1）
+    ├── check-landing.py          # landing page 静态 QA（42 项 Pre-Flight 自动检查，纯 stdlib 无浏览器）
     ├── build-index.py            # 重建 selection-index.json + gallery/index.html
     ├── build-manifest.py         # 重建 design-manifest.json（程序化提取 + 标注合并）
     ├── shot-all-slides.py / gallery-shots.py / export-pdf.py / export-pptx.py / fonts_*.py
@@ -312,6 +349,7 @@ python showcase/build-manifest.py --check   # manifest 30/30 完整
 python showcase/build-index.py              # 重建 selection-index + 图廊
 python showcase/check-decks.py steep        # 行高/安全区/胶囊校验（file:// 直读；需 playwright + Chrome）
 python showcase/check-structure.py          # 中段结构反趋同检查（六类表达族，静态分析）
+python showcase/check-landing.py path/to/landing.html  # landing page Pre-Flight（42 项自动检查）
 python showcase/shot-all-slides.py steep   # 重截该套全量截图到 showcase/steep/screenshots/（file:// 直读）
 python -m http.server 8899                  # gallery-shots 前置（包根启动即可，脚本自动兼容 /showcase/ 前缀）
 python showcase/gallery-shots.py steep      # 重截 gallery 预览（slide 0/4/7）
